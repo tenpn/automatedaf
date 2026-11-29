@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Create a new Post in _posts/ dated today, then open it in VS Code.
+
+Usage (from anywhere in the repo):
+    scripts/new-post "The UX of Test Failures!"
+    scripts/new-post "More is not always better: The UX of test failures" --slug ux-of-test-failures
+
+The title goes into the front matter verbatim; the Slug (filename after the
+date) is derived from it unless --slug is given. Never overwrites a file.
+"""
+import argparse
+import datetime
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+
+POSTS_DIR = pathlib.Path(__file__).resolve().parent.parent / "_posts"
+
+
+def slugify(text):
+    return "-".join(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def front_matter(title, date):
+    escaped = title.replace("\\", "\\\\").replace('"', '\\"')
+    return (
+        "---\n"
+        "layout: post\n"
+        f'title: "{escaped}"\n'
+        "categories: [Test Automation]\n"
+        "image:\n"
+        f"date: {date.isoformat()} 00:00:00 +0000\n"
+        "---\n\n"
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Create a new Post dated today.")
+    parser.add_argument("title", help="the Post's title, used verbatim in front matter")
+    parser.add_argument("--slug", help="filename slug (default: derived from title)")
+    args = parser.parse_args()
+
+    slug = slugify(args.slug if args.slug else args.title)
+    if not slug:
+        sys.exit("error: title/slug has no letters or digits to build a filename from")
+
+    today = datetime.date.today()
+    path = POSTS_DIR / f"{today.isoformat()}-{slug}.md"
+    try:
+        with path.open("x") as f:
+            f.write(front_matter(args.title, today))
+    except FileExistsError:
+        sys.exit(f"error: {path} already exists")
+
+    print(path)
+    if shutil.which("code"):
+        subprocess.run(["code", str(path)])
+
+
+if __name__ == "__main__":
+    main()

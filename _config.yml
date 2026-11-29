@@ -70,3 +70,5 @@ plugins:
 #   - vendor/ruby/
 exclude:
   - asset_sources/
+  - scripts/
+  - GLOSSARY.md
