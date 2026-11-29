@@ -22,6 +22,7 @@ This is the reverse of the newsletter-to-post skill. It takes a post the user ha
    - No conversational opener and no "Andrew" sign-off are added.
    - The post title goes at the top as an `<h1>`, then the post body.
    - After the body: "This newsletter is also on the blog: read it on andrewfray.dev", linking to the post.
+   - Then the post footer (`_includes/post-footer.md`, shown under every post on the blog), in small body-coloured text under a thin rule. It's copied as it is when the draft is made, and left out if the file is empty.
    - The footer has the "View in browser" link (`{$url}`), the Automated AF postal address, the "You received this email…" line and the unsubscribe link (`{$unsubscribe}`). MailerLite requires the unsubscribe tag.
 3. **The subject is the post title.** The campaign name is `YYYY-MM-DD: <title>`, using the date the draft was made. The preview text is the post's `description` if it has one, otherwise its first paragraph cut to about 140 characters. Use `--subject` or `--preview-text` when the user wants something else.
 4. **The sender is copied from the most recent sent campaign** (currently Automated AF <andrew@andrewfray.dev>), so it's always an address MailerLite has verified. Recipients are left unset, and the user picks them when sending.

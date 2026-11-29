@@ -1903,7 +1903,8 @@ section:last-child,
   padding: 0;
 }
 
-#content .post-origin {
+#content .post-origin,
+#content .post-footer {
   border-top: solid 1px #e2e6e8;
   margin-top: 2em;
   padding-top: 1.5em;
@@ -1911,8 +1912,13 @@ section:last-child,
   font-size: 0.9em;
 }
 
-#content .post-origin p {
+#content .post-origin p,
+#content .post-footer p {
   margin: 0;
+}
+
+#content .post-footer {
+  color: inherit;
 }
 
 /* Syntax highlighting (Rouge, github.light theme; regenerate with: bundle exec rougify style github.light) */

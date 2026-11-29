@@ -99,6 +99,22 @@ def rendered_content(url):
     sys.exit("ERROR: unbalanced post-content div")
 
 
+def rendered_footer(site_file):
+    """The post footer (_includes/post-footer.md) as built into the page, or "" if it's empty."""
+    page = open(site_file, encoding="utf-8").read()
+    m = re.search(r'(?s)<footer class="post-footer">(.*?)</footer>', page)
+    return m.group(1).strip() if m else ""
+
+
+def footer_html(raw, report):
+    """The post footer, email-safe and in small body-coloured text."""
+    if not raw:
+        return ""
+    c = convert(raw, report)
+    c = c.replace("font-size:16px", "font-size:14px")
+    return f'<div style="border-top:1px solid #dddddd;padding-top:16px;margin-bottom:16px;">{c}</div>\n'
+
+
 def absolutise(content):
     return re.sub(r'(\s(?:src|href)=")/(?!/)', rf"\1{SITE}/", content)
 
@@ -167,7 +183,7 @@ def wording_review(content, report):
             break
 
 
-def email_html(title, preheader, body, url):
+def email_html(title, preheader, body, url, footer=""):
     pre = html.escape(preheader)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -188,7 +204,7 @@ def email_html(title, preheader, body, url):
 <h1 style="margin:0 0 20px;font-family:{FONT};font-size:28px;line-height:1.25;color:{TEXT};">{html.escape(title)}</h1>
 {body}
 <p style="margin:24px 0 16px;font-family:{FONT};font-size:14px;line-height:1.6;color:{MUTED};">This newsletter is also on the blog: <a href="{SITE}{url}" style="color:{LINK};text-decoration:underline;">read it on {SITE.split("//", 1)[1]}</a>.</p>
-</td></tr>
+{footer}</td></tr>
 <tr><td align="center" style="padding:20px 16px;font-family:{FONT};font-size:12px;line-height:1.5;color:{MUTED};">
 {ADDRESS}<br><br>
 You received this email because you signed up on our website or made a purchase from us.<br><br>
@@ -234,7 +250,8 @@ def main():
     body = convert(raw, report)
     wording_review(raw, report)
     pre = a.preview_text if a.preview_text is not None else preview_text(fm, raw)
-    out_html = email_html(title, pre, body, url)
+    footer = footer_html(rendered_footer(site_file), report)
+    out_html = email_html(title, pre, body, url, footer)
 
     out = a.out or os.path.join("_site", "newsletter-preview", os.path.basename(url.strip("/")) + ".html")
     os.makedirs(os.path.dirname(out), exist_ok=True)

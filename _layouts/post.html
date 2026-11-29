@@ -32,6 +32,13 @@ layout: default
             <p>This post was originally sent to subscribers of the <a href="https://automatedaf.dev/newsletter">Automated AF newsletter</a></p>
           </footer>
           {% endif %}
+          {% capture post_footer %}{% include post-footer.md %}{% endcapture %}
+          {% assign post_footer = post_footer | markdownify | strip %}
+          {% if post_footer != "" %}
+          <footer class="post-footer">
+            {{ post_footer }}
+          </footer>
+          {% endif %}
         </section>
       </div>
     </div>
