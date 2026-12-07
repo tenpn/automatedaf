@@ -49,14 +49,17 @@ def main():
     today = datetime.date.today()
     path = POSTS_DIR / f"{today.isoformat()}-{slug}.md"
     try:
-        with path.open("x") as f:
+        with path.open("x", encoding="utf-8", newline="\n") as f:
             f.write(front_matter(args.title, today))
     except FileExistsError:
         sys.exit(f"error: {path} already exists")
 
     print(path)
-    if shutil.which("code"):
-        subprocess.run(["code", str(path)])
+    # Use the resolved path: on Windows `code` is code.cmd, which
+    # subprocess can't find by bare name without a shell.
+    code = shutil.which("code")
+    if code:
+        subprocess.run([code, str(path)])
 
 
 if __name__ == "__main__":
