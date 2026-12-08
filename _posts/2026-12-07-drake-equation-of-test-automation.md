@@ -4,6 +4,7 @@ title: "The Drake Equation Of Test Automation"
 categories: [Test Automation]
 image: /images/blog/2026/milky-way.jpg
 date: 2026-12-07 00:00:00 +0000
+newsletter_id: 206283714539292107
 ---
 
 In 1961 Frank Drake came up with the [Drake Equation](https://en.wikipedia.org/wiki/Drake_equation) that aims to define the number of alien civilisations in the galaxy. Anyone familiar with sci-fi has probably come across it, and it's less of a real formula than a thought experiment.
