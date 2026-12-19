@@ -2160,6 +2160,37 @@ section:last-child,
   text-decoration: none;
 }
 
+#content .post-archive h3 {
+  margin: 1.5em 0 0.5em 0;
+  font-size: 1em;
+}
+
+#content .post-archive .archive-year:first-of-type h3 {
+  margin-top: 0;
+}
+
+#content .post-archive .link-list {
+  margin: 0;
+  font-size: 0.85em;
+  line-height: 1.4em;
+}
+
+#content .post-archive .link-list li {
+  padding: 0.3em 0;
+  border: 0;
+}
+
+#content .post-archive li[hidden],
+#content .post-archive .archive-year[hidden] {
+  display: none;
+}
+
+@media screen and (max-width: 980px) {
+  #content .post-archive {
+    display: none;
+  }
+}
+
 /* Call to action */
 
 #cta {

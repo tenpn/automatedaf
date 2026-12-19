@@ -8,7 +8,7 @@ body_class: subpage
 <!-- Content -->
 <section id="content">
   <div class="container">
-    <div class="row aln-center">
+    <div class="row">
       <div class="col-8 col-12-medium">
         <header>
           <h2>Blog</h2>
@@ -40,6 +40,24 @@ body_class: subpage
         </section>
         {% endfor %}
       </div>
+      <div class="col-4 post-archive">
+        <section>
+          <header>
+            <h2>Archive</h2>
+          </header>
+          {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+          {% for year in years %}
+          <div class="archive-year">
+            <h3>{{ year.name }}</h3>
+            <ul class="link-list">
+              {% for post in year.items %}
+              <li data-categories="{% for category in post.categories %}{{ category | slugify }} {% endfor %}"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% endfor %}
+        </section>
+      </div>
     </div>
   </div>
 </section>
@@ -50,9 +68,12 @@ body_class: subpage
       var selected = decodeURIComponent(location.hash.slice(1));
       var known = document.querySelector('.category-filter a[data-category="' + selected + '"]');
       if (!known) selected = "";
-      document.querySelectorAll(".post-summary").forEach(function (post) {
+      document.querySelectorAll(".post-summary, .post-archive li").forEach(function (post) {
         var categories = post.dataset.categories.split(" ");
         post.hidden = selected !== "" && categories.indexOf(selected) === -1;
+      });
+      document.querySelectorAll(".archive-year").forEach(function (year) {
+        year.hidden = !year.querySelector("li:not([hidden])");
       });
       document.querySelectorAll(".category-filter a").forEach(function (link) {
         link.classList.toggle("active", link.dataset.category === selected);
