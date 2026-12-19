@@ -2180,6 +2180,10 @@ section:last-child,
   border: 0;
 }
 
+#content .post-archive li.current span {
+  color: #373f42;
+}
+
 #content .post-archive li[hidden],
 #content .post-archive .archive-year[hidden] {
   display: none;
