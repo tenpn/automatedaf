@@ -1,0 +1,18 @@
+<div class="col-4 post-archive">
+  <section>
+    <header>
+      <h2>Archive</h2>
+    </header>
+    {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+    {% for year in years %}
+    <div class="archive-year">
+      <h3>{{ year.name }}</h3>
+      <ul class="link-list">
+        {% for post in year.items %}
+        <li{% if post.url == page.url %} class="current"{% endif %} data-categories="{% for category in post.categories %}{{ category | slugify }} {% endfor %}">{% if post.url == page.url %}<span aria-current="page">{{ post.title }}</span>{% else %}<a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </section>
+</div>
