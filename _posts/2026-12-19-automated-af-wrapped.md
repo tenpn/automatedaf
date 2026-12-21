@@ -4,6 +4,7 @@ title: "Automated AF Wrapped 2026"
 categories: [Test Automation]
 image: /images/blog/2026/bauble.jpg
 date: 2026-12-19 00:00:00 +0000
+newsletter_id: 207455250721802152
 ---
 
 ![Christmas Ball by Theo Crazzolara, CC BY 2.0](/images/blog/2026/bauble.jpg)
